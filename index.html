@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Таємний Санта 2026</title>
+
+  <!-- Google Fonts: Lora (Display Serif) & Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Lora"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            burgundy: {
+              950: '#21050A',
+              900: '#2E0810',
+              800: '#3A0C15',
+              700: '#5C1422',
+              600: '#781A2C',
+            },
+            cream: {
+              50: '#FAF6EE',
+              100: '#F7F1E5',
+              200: '#EDE4D3',
+              300: '#D9CCB8',
+            },
+            pine: {
+              900: '#142921',
+              800: '#1D382E',
+              700: '#26493C',
+            },
+            gold: {
+              300: '#E5CFA0',
+              400: '#D4B77A',
+              500: '#BFA060',
+              600: '#9C7D42',
+            },
+            ink: {
+              900: '#2A1216',
+              700: '#4F2F34',
+              500: '#7A5A5E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-top: #3A0C15;
+      --bg-bot: #21050A;
+      --cream-paper: #FAF6EE;
+      --envelope-paper: #F7F1E5;
+      --envelope-fold: #D9CCB8;
+      --gold: #BFA060;
+      --ink: #2A1216;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background-color: var(--bg-bot);
+      color: var(--cream-paper);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Deep velvety burgundy background with soft warm center glow */
+    .velvet-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 45% at 50% 18%, rgba(212, 183, 122, 0.12) 0%, rgba(120, 26, 44, 0.14) 45%, transparent 78%),
+        linear-gradient(180deg, #3A0C15 0%, #2B070E 55%, #21050A 100%);
+      pointer-events: none;
+    }
+
+    /* Subtle paper grain texture */
+    .vintage-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Thin gold decorative viewport frame */
+    .viewport-frame {
+      position: fixed;
+      inset: 10px;
+      z-index: 3;
+      pointer-events: none;
+      border: 1px solid rgba(212, 183, 122, 0.22);
+      border-radius: 16px;
+    }
+
+    /* Tactile cream cotton paper card */
+    .paper-card {
+      position: relative;
+      background: linear-gradient(170deg, #FAF6EE 0%, #F5EEE1 100%);
+      color: var(--ink);
+      border: 1px solid rgba(191, 160, 96, 0.55);
+      box-shadow:
+        0 20px 48px rgba(15, 2, 5, 0.55),
+        0 4px 12px rgba(15, 2, 5, 0.25);
+    }
+
+    /* Restrained pine green rule badge */
+    .pine-badge {
+      background: #1D382E;
+      color: #FAF6EE;
+      border: 1px solid rgba(212, 183, 122, 0.32);
+      box-shadow: 0 3px 10px rgba(15, 2, 5, 0.28);
+    }
+
+    /* Participant list button */
+    .participant-btn {
+      background: rgba(255, 253, 249, 0.78);
+      border: 1px solid rgba(42, 18, 22, 0.12);
+      color: #2A1216;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+    .participant-btn:hover {
+      background: #FFFFFF;
+      border-color: rgba(120, 26, 44, 0.4);
+      transform: translateY(-1px);
+    }
+    .participant-btn:active {
+      transform: scale(0.985);
+      background: #F1E8D9;
+    }
+
+    /* PIN boxes */
+    .pin-box {
+      background: #FFFDF9;
+      border: 1.5px solid rgba(42, 18, 22, 0.2);
+      color: #3A0C15;
+      transition: all 0.18s ease;
+    }
+    .pin-box.active {
+      border-color: #781A2C;
+      box-shadow: 0 0 0 3px rgba(120, 26, 44, 0.12);
+    }
+    .pin-box.filled {
+      border-color: #781A2C;
+      background: #F7F1E5;
+    }
+
+    /* Mobile-friendly numpad buttons */
+    .keypad-btn {
+      background: #FFFDF9;
+      border: 1px solid rgba(191, 160, 96, 0.4);
+      color: #2A1216;
+      box-shadow: 0 2px 5px rgba(42, 18, 22, 0.06);
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+    .keypad-btn:hover {
+      border-color: rgba(120, 26, 44, 0.35);
+      background: #FAF5EB;
+    }
+    .keypad-btn:active {
+      transform: scale(0.94);
+      background: #EDE4D3;
+    }
+
+    /* Primary burgundy button */
+    .btn-burgundy {
+      background: linear-gradient(150deg, #6E1627 0%, #520F1C 100%);
+      color: #FAF6EE;
+      border: 1px solid rgba(212, 183, 122, 0.4);
+      box-shadow: 0 8px 20px rgba(33, 5, 10, 0.32);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .btn-burgundy:hover {
+      filter: brightness(1.07);
+    }
+    .btn-burgundy:active {
+      transform: scale(0.98);
+    }
+
+    /* Shake animation for wrong PIN */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* Gentle fade-up entry */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Floating envelope animation */
+    @keyframes floatEnv {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-5px) rotate(calc(var(--rot, 0deg) + 1deg)); }
+    }
+    .envelope-float {
+      animation: floatEnv var(--dur, 5.5s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Clean minimalist cream paper closed envelope */
+    .envelope-closed {
+      background: linear-gradient(165deg, #F9F4EA 0%, #F7F1E5 55%, #EFE6D5 100%);
+      border: 1px solid #D9CCB8;
+      box-shadow:
+        0 10px 22px rgba(15, 2, 5, 0.42),
+        0 2px 6px rgba(15, 2, 5, 0.22);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+      cursor: pointer;
+    }
+    .envelope-closed:hover {
+      box-shadow:
+        0 14px 28px rgba(212, 183, 122, 0.2),
+        0 12px 24px rgba(15, 2, 5, 0.5);
+      transform: scale(1.05) rotate(0deg) !important;
+      z-index: 20;
+    }
+    .envelope-closed:active {
+      transform: scale(0.96) !important;
+    }
+
+    /* Opened envelope (back view with empty unfolded flap, muted, no text/circles) */
+    .envelope-opened {
+      background: rgba(247, 241, 229, 0.1);
+      border: 1px solid rgba(217, 204, 184, 0.28);
+      opacity: 0.52;
+      pointer-events: none;
+    }
+
+    /* 3D Flip Reveal Modal */
+    .flip-scene {
+      perspective: 1200px;
+    }
+    .flip-card {
+      width: 100%;
+      max-width: 330px;
+      height: 235px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+    }
+    .flip-front {
+      background: linear-gradient(165deg, #F9F4EA 0%, #F7F1E5 60%, #EFE6D5 100%);
+      border: 1px solid #D9CCB8;
+      box-shadow: 0 24px 60px rgba(15, 2, 5, 0.72);
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(165deg, #FAF6EE 0%, #F4ECE0 100%);
+      border: 1px solid rgba(191, 160, 96, 0.7);
+      box-shadow:
+        0 0 46px rgba(212, 183, 122, 0.35),
+        0 24px 60px rgba(15, 2, 5, 0.72);
+    }
+
+    /* Reduced motion accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      .envelope-float, .animate-fade-up, .animate-shake {
+        animation: none !important;
+      }
+      .flip-card {
+        transition: opacity 0.25s ease !important;
+      }
+      #snow-canvas {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-burgundy-600/20 selection:text-burgundy-900">
+  <!-- Background layers -->
+  <div class="velvet-bg"></div>
+  <canvas id="snow-canvas" class="fixed inset-0 z-[1] pointer-events-none"></canvas>
+  <div class="vintage-grain"></div>
+  <div class="viewport-frame"></div>
+  <canvas id="confetti-canvas" class="fixed inset-0 z-50 pointer-events-none"></canvas>
+
+  <!-- Main App Shell -->
+  <main class="relative z-10 min-h-[100dvh] w-full max-w-md mx-auto px-5 py-7 sm:py-9 flex flex-col justify-between">
+
+    <!-- Clean Editorial Header -->
+    <header class="text-center mb-6 animate-fade-up">
+      <p class="text-[11px] uppercase tracking-[0.22em] font-medium text-gold-300/90 mb-2">
+        Новорічний обмін подарунками
+      </p>
+
+      <h1 class="font-serif text-[36px] sm:text-[42px] font-medium tracking-tight text-cream-50 leading-tight">
+        Таємний Санта
+      </h1>
+
+      <p class="mt-2.5 text-xs sm:text-[13px] text-cream-200/85 max-w-xs mx-auto leading-relaxed">
+        Обери себе → придумай PIN → витягни конверт → тримай у секреті 🤫
+      </p>
+
+      <!-- Rule Badges -->
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
+        <div class="pine-badge rounded-full px-3.5 py-1.5">
+          <span class="text-cream-100/90">Бюджет: <strong class="text-gold-300 font-medium">1000 грн</strong></span>
+        </div>
+        <div class="pine-badge rounded-full px-3.5 py-1.5">
+          <span class="text-cream-100/90">Обмін: <strong class="text-gold-300 font-medium">17.12.2026</strong></span>
+        </div>
+      </div>
+
+      <!-- Live Progress Pill -->
+      <div class="mt-3 flex justify-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy-950/65 border border-gold-400/25 text-xs text-cream-200">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+          <span id="progress-text">Вже витягнули: <strong class="text-gold-300 font-medium">0 з 12</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Status / Error Banner -->
+    <div id="status-banner" class="hidden mb-4 rounded-2xl px-4 py-3 text-xs sm:text-sm bg-cream-50/95 border border-burgundy-600/35 text-burgundy-800 font-medium text-center shadow-lg"></div>
+
+    <!-- SCREEN 0: Loading -->
+    <section id="screen-loading" class="paper-card rounded-3xl p-8 text-center my-auto">
+      <div class="w-8 h-8 mx-auto mb-3 rounded-full border-2 border-burgundy-600/20 border-t-burgundy-600 animate-spin"></div>
+      <p class="text-base font-semibold text-ink-900">Завантажуємо конверти…</p>
+      <p class="text-xs text-ink-500 mt-1">Синхронізація з групою</p>
+    </section>
+
+    <!-- SCREEN 1: Select Yourself -->
+    <section id="screen-select" class="hidden paper-card rounded-3xl p-5 sm:p-6 animate-fade-up">
+      <div class="flex items-baseline justify-between mb-3.5 px-0.5">
+        <h2 class="text-lg font-semibold text-ink-900 tracking-tight">Хто ти?</h2>
+        <span class="text-xs text-ink-500 font-medium">12 учасників</span>
+      </div>
+
+      <!-- Live Mini Envelopes Progress Block (clean, no names/numbers/circles) -->
+      <div class="mb-4 p-3 rounded-2xl bg-cream-200/45 border border-cream-300/80">
+        <div class="flex items-center justify-between text-[11px] text-ink-700 mb-2">
+          <span class="font-medium">Прогрес жеребкування</span>
+          <span id="mini-progress-count" class="text-burgundy-700 font-semibold">0 / 12</span>
+        </div>
+        <div id="mini-envelopes-bar" class="grid grid-cols-12 gap-1"></div>
+      </div>
+
+      <div id="participants-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+    </section>
+
+    <!-- SCREEN 2: PIN Entry / Creation -->
+    <section id="screen-pin" class="hidden paper-card rounded-3xl p-5 sm:p-6 animate-fade-up">
+      <button id="btn-pin-back" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium text-ink-500 hover:text-burgundy-700 transition-colors mb-4 py-1">
+        <span>←</span> <span>Обрати інше ім'я</span>
+      </button>
+
+      <div class="text-center mb-5">
+        <p id="pin-user-name" class="text-xs font-medium text-pine-800 mb-1"></p>
+        <h2 id="pin-title" class="text-xl font-semibold text-ink-900 leading-tight">Введи свій PIN</h2>
+        <p id="pin-subtitle" class="mt-1.5 text-xs text-ink-700 max-w-xs mx-auto leading-relaxed"></p>
+      </div>
+
+      <!-- 4 PIN boxes -->
+      <div id="pin-boxes-wrap" class="flex justify-center gap-3 mb-2.5">
+        <div class="pin-box w-14 h-16 rounded-2xl flex items-center justify-center text-2xl font-semibold" data-pin-idx="0"></div>
+        <div class="pin-box w-14 h-16 rounded-2xl flex items-center justify-center text-2xl font-semibold" data-pin-idx="1"></div>
+        <div class="pin-box w-14 h-16 rounded-2xl flex items-center justify-center text-2xl font-semibold" data-pin-idx="2"></div>
+        <div class="pin-box w-14 h-16 rounded-2xl flex items-center justify-center text-2xl font-semibold" data-pin-idx="3"></div>
+      </div>
+
+      <p id="pin-error" class="min-h-[20px] text-center text-xs font-medium text-burgundy-600 mb-3"></p>
+
+      <!-- Mobile-friendly numeric keypad -->
+      <div class="grid grid-cols-3 gap-2.5 max-w-[276px] mx-auto">
+        <button type="button" class="keypad-btn h-14 rounded-2xl text-lg font-medium" data-key="1">1</button>
+        <button type="button" class="keypad-btn h-14 rounded-2xl text-lg font-medium" data-key="2">2</button>
+        <button type="button" class="keypad-btn h-14 rounded-2xl text-lg font-medium" data-key="3">3</button>
+        <button type="button" class="keypad-btn h-14 rounded-2xl text-lg font-medium" data-key="4">4</button>
+        <button type="button" class="keypad-btn h-14 rounded-2xl text-lg font-medium" data-key="5">5</button>
+        <button type="button" class="keypad-btn h-14 rounded-2xl text-lg font-medium" data-key="6">6</button>
+        <button type="button" class="keypad-btn h-14 rounded-2xl text-lg font-medium" data-key="7">7</button>
+        <button type="button" class="keypad-btn h-14 rounded-2xl text-lg font-medium" data-key="8">8</button>
+        <button type="button" class="keypad-btn h-14 rounded-2xl text-lg font-medium" data-key="9">9</button>
+        <button type="button" class="keypad-btn h-14 rounded-2xl text-xs font-medium text-ink-500" data-key="clear">Скинути</button>
+        <button type="button" class="keypad-btn h-14 rounded-2xl text-lg font-medium" data-key="0">0</button>
+        <button type="button" class="keypad-btn h-14 rounded-2xl text-base font-medium text-burgundy-700" data-key="back" aria-label="Видалити">⌫</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: Scattered Envelopes Field -->
+    <section id="screen-draw" class="hidden animate-fade-up">
+      <div class="paper-card rounded-3xl p-4 sm:p-5 mb-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p id="draw-user-greeting" class="text-xs font-medium text-pine-800"></p>
+            <h2 class="text-lg font-semibold text-ink-900 leading-tight mt-0.5">Тягни будь-який конверт</h2>
+          </div>
+          <button id="btn-draw-logout" type="button" class="text-xs font-medium text-ink-500 hover:text-burgundy-700 px-3 py-1.5 rounded-xl border border-ink-900/15 bg-white/70 shrink-0">
+            Вийти
+          </button>
+        </div>
+        <p class="text-xs text-ink-700 mt-1.5 leading-relaxed">
+          Торкнись будь-якого закритого конверта — всередині сховане ім'я того, для кого ти готуєш подарунок.
+        </p>
+      </div>
+
+      <!-- 12 Clean Scattered Envelopes Grid -->
+      <div id="envelopes-grid" class="grid grid-cols-3 gap-3 sm:gap-3.5 py-1"></div>
+    </section>
+
+    <!-- SCREEN 4: Result Card -->
+    <section id="screen-result" class="hidden paper-card rounded-3xl p-6 sm:p-7 text-center animate-fade-up">
+      <p id="result-santa-label" class="text-xs font-medium text-pine-800 mb-1"></p>
+      <p class="text-xs sm:text-sm text-ink-700">Ти готуєш новорічний подарунок для:</p>
+
+      <!-- Recipient Name Box (Lora Serif) -->
+      <div class="my-4 py-6 px-4 rounded-2xl bg-[#FFFDF9] border border-gold-500/45">
+        <h2 id="result-target-name" class="font-serif text-[28px] sm:text-[32px] font-semibold text-burgundy-800 leading-tight"></h2>
+      </div>
+
+      <!-- Button "Хочу" (Wishlist) directly under the name -->
+      <button id="btn-open-wishlist" type="button" class="btn-burgundy w-full py-3.5 px-6 rounded-2xl font-medium text-sm sm:text-base flex items-center justify-center gap-2 mb-3.5">
+        <span>Хочу</span>
+        <span class="text-xs text-cream-200/80 font-normal">(вішлист)</span>
+      </button>
+
+      <div class="flex items-center justify-center gap-3 text-xs text-ink-700 mb-4 py-2 px-3 rounded-xl bg-pine-800/[0.06] border border-pine-800/12">
+        <span>Бюджет: <strong class="text-pine-800 font-semibold">1000 грн</strong></span>
+        <span class="text-gold-600">•</span>
+        <span>Обмін: <strong class="text-pine-800 font-semibold">17.12.2026</strong></span>
+      </div>
+
+      <p class="text-xs text-ink-500 leading-relaxed mb-5">
+        Нікому не кажи, навіть під тортурами мандаринами 🤫
+      </p>
+
+      <button id="btn-hide-exit" type="button" class="w-full py-3 px-4 rounded-2xl border border-ink-900/15 text-ink-900 hover:bg-ink-900/5 text-sm font-medium transition-colors">
+        Сховати і вийти
+      </button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-6 text-center text-[11px] text-cream-200/50">
+      Таємний Санта • Усі пари зашифровані твоїм PIN-кодом
+    </footer>
+  </main>
+
+  <!-- 3D Flip Reveal Overlay -->
+  <div id="reveal-overlay" class="hidden fixed inset-0 z-40 bg-burgundy-950/88 backdrop-blur-md flex flex-col items-center justify-center p-6">
+    <div class="flip-scene w-full flex justify-center">
+      <div id="flip-card" class="flip-card">
+        <!-- Front: clean minimalist cream envelope -->
+        <div class="flip-face flip-front relative overflow-hidden">
+          <svg viewBox="0 0 330 235" class="w-full h-full" preserveAspectRatio="none">
+            <path d="M0 0 L165 132 L330 0" fill="rgba(217, 204, 184, 0.25)" stroke="#D9CCB8" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M0 235 L124 106 M330 235 L206 106" stroke="#D9CCB8" stroke-width="1.2" opacity="0.65"/>
+          </svg>
+        </div>
+        <!-- Back: Clean cream card with recipient name -->
+        <div class="flip-face flip-back flex flex-col items-center justify-center p-6 text-center">
+          <span class="text-xs font-medium text-pine-800 mb-2">Твій підопічний</span>
+          <p id="reveal-target-name" class="font-serif text-[28px] sm:text-[32px] font-semibold text-burgundy-800 leading-tight"></p>
+          <p class="text-xs text-ink-500 mt-3">Запам'ятай і тримай у таємниці 🤫</p>
+        </div>
+      </div>
+    </div>
+    <button id="btn-reveal-continue" type="button" class="hidden mt-7 btn-burgundy px-7 py-3.5 rounded-2xl font-medium text-sm animate-fade-up">
+      Відкрити листівку та вішлист →
+    </button>
+  </div>
+
+  <!-- Clean Cream Paper Wishlist Modal ("Хочу") -->
+  <div id="wishlist-modal" class="hidden fixed inset-0 z-40 bg-burgundy-950/82 backdrop-blur-md flex items-end sm:items-center justify-center p-3 sm:p-5">
+    <div class="paper-card w-full max-w-md rounded-3xl p-5 sm:p-6 max-h-[86dvh] flex flex-col animate-fade-up">
+      <div class="flex items-start justify-between gap-3 mb-4 pb-3 border-b border-cream-300">
+        <div>
+          <span class="text-xs font-medium text-pine-800">Вішлист «Хочу»</span>
+          <h3 id="wishlist-owner-name" class="text-lg font-semibold text-ink-900 leading-tight mt-0.5"></h3>
+        </div>
+        <button id="btn-close-wishlist" type="button" class="w-9 h-9 rounded-full bg-ink-900/5 hover:bg-ink-900/10 text-ink-900 flex items-center justify-center shrink-0 transition-colors" aria-label="Закрити">
+          ✕
+        </button>
+      </div>
+
+      <div id="wishlist-content" class="overflow-y-auto pr-1 space-y-2.5 text-sm text-ink-900 leading-relaxed"></div>
+
+      <button id="btn-close-wishlist-bottom" type="button" class="mt-5 btn-burgundy w-full py-3 rounded-2xl font-medium text-sm">
+        Зрозуміло, закрити
+      </button>
+    </div>
+  </div>
+
+  <!-- Firebase & Application Logic -->
+  <script type="module">
+    // ⬇⬇⬇ ВСТАВ СЮДИ СВОЇ ДАНІ З FIREBASE ⬇⬇⬇
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDY_IvlCQRtBhlsiLPRJ6wrLBOI6TQLYpI",
+      authDomain: "santa-2026-eefaf.firebaseapp.com",
+      projectId: "santa-2026-eefaf",
+      appId: "1:213753434284:web:ddf9b3958c80938c28cf09"
+    };
+    // ⬆⬆⬆
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, runTransaction, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. PARTICIPANTS & WISHLISTS (12 people, full Last Name + First Name)
+    // =========================================================================
+    const PARTICIPANTS = [
+      {
+        id: "p01",
+        name: "Богатирчук Андрій",
+        wishlist: [
+          { text: "Хай буде сюрпрайзом бо я не знаю, шо мені нада, можна приправити солодким чимось." }
+        ]
+      },
+      {
+        id: "p02",
+        name: "Деліцой Ольга",
+        wishlist: [
+          {
+            text: "1. Термочашка",
+            link: { url: "https://prom.ua/ua/m1568537274128900941-termochashka-smeg-dlya.html", label: "Відкрити на Prom.ua ↗" }
+          },
+          {
+            text: "2. Сумка",
+            link: { url: "https://www.instagram.com/reel/Dc--hg1INuV/?dmpr=MWZubmF1YWZmZTc3aQ==", label: "Дивитись в Instagram ↗" }
+          },
+          { text: "3. Сертифікат на 1000 Vintage (можна знайти онлайн або в стаціонарному магазині)" }
+        ]
+      },
+      {
+        id: "p03",
+        name: "Дітковська Дарина",
+        wishlist: [
+          { text: "Сертифікат на 1000 Vintage (можна знайти онлайн або в стаціонарному магазині)" }
+        ]
+      },
+      {
+        id: "p04",
+        name: "Здоровець Аліна",
+        wishlist: [
+          { text: "Теплий плед на ліжко 200×220 АБО срібна підвіска." },
+          { text: "*просто якщо попадеться комусь із хлопців, буде якось незручно за цю підвіску і їм, і мені, тому на вибір😅", muted: true }
+        ]
+      },
+      {
+        id: "p05",
+        name: "Ізвук Юлія",
+        wishlist: [
+          { text: "1. Книжка «Кінець її історії» Шарі Лапена." },
+          { text: "2. Картина по номерам, але шось складне (в перевагах пейзаж, якісь квіточки)." }
+        ]
+      },
+      {
+        id: "p06",
+        name: "Лопатюк Марія",
+        wishlist: [
+          { text: "1. Бокс для тіла (гель для душу, скраб, крем або батер для тіла)." },
+          { text: "2. Щось, що повʼязано з Гаррі Поттером (чашка/іграшка/брелок/ручка, будь-що)." },
+          { text: "3. Аромасвічка (буду рада теплим ароматам: випічка, ваніль, сандал / або свіжим: хвоя, цитрус)." }
+        ]
+      },
+      {
+        id: "p07",
+        name: "Мельник Вероніка",
+        wishlist: [
+          { text: "1. Пазли з прикольною картинкою, чим більше частинок, тим краще." },
+          { text: "2. 2 тарілочки під пасту чорненькі — Тарілка для пасти Скеля 250 мл Тотал Графіт (Артикул 13042909)." },
+          { text: "3. Книжка-головоломка Murdle." },
+          {
+            text: "4. Свічка така, аромат на вибір, але без ванілі",
+            link: { url: "https://www.instagram.com/p/DfpNjAkCLKZ/?evlk=ZTRjZm1md2RzanJ6", label: "Дивитись в Instagram ↗" }
+          },
+          { text: "5. Якшо добити чимось презент: якесь пиво прикольне або солодке щось (снікерс не люблю( )." }
+        ]
+      },
+      {
+        id: "p08",
+        name: "Сметанюк Анна",
+        wishlist: [
+          { text: "Сертифікат на 1000 Vintage (можна знайти онлайн або в стаціонарному магазині)" }
+        ]
+      },
+      {
+        id: "p09",
+        name: "Ужиловський Микита",
+        wishlist: [
+          { text: "Берсерк манга 2 том, а там, що завгодно, смаколики якісь хз." }
+        ]
+      },
+      {
+        id: "p10",
+        name: "Фонарюк Іван",
+        wishlist: [
+          { text: "Дюраг і бонет." }
+        ]
+      },
+      {
+        id: "p11",
+        name: "Яковець Аліна",
+        wishlist: [
+          { text: "Набір чаїв (особливо чорний з бергамотом)." }
+        ]
+      },
+      {
+        id: "p12",
+        name: "Ярош Вікторія",
+        wishlist: [
+          { text: "1. Сертифікат у Vintage (Вінтаж)." },
+          { text: "2. Гра по типу «Ширше рота» і до неї роторозширювачі." },
+          { text: "3. Сертифікат на якусь флай-йогу у Fit77 (фіт77)." }
+        ]
+      }
+    ];
+
+    const TOTAL_COUNT = PARTICIPANTS.length;
+
+    // =========================================================================
+    // 2. WEB CRYPTO HELPERS (SHA-256 PIN hash + PBKDF2 / AES-GCM 256-bit)
+    // =========================================================================
+    const enc = new TextEncoder();
+    const dec = new TextDecoder();
+
+    function bytesToB64(bytes) {
+      let bin = "";
+      bytes.forEach((b) => (bin += String.fromCharCode(b)));
+      return btoa(bin);
+    }
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function randomB64(len = 16) {
+      const arr = new Uint8Array(len);
+      crypto.getRandomValues(arr);
+      return bytesToB64(arr);
+    }
+
+    async function hashPin(pin, saltB64) {
+      const data = enc.encode(`${saltB64}:${pin}:santa2026`);
+      const digest = await crypto.subtle.digest("SHA-256", data);
+      return bytesToB64(new Uint8Array(digest));
+    }
+
+    async function deriveAesKey(pin, saltB64) {
+      const baseKey = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(pin),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      return crypto.subtle.deriveKey(
+        {
+          name: "PBKDF2",
+          salt: b64ToBytes(saltB64),
+          iterations: 100000,
+          hash: "SHA-256"
+        },
+        baseKey,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt", "decrypt"]
+      );
+    }
+
+    async function encryptWithPin(plainText, pin, saltB64) {
+      const key = await deriveAesKey(pin, saltB64);
+      const iv = new Uint8Array(12);
+      crypto.getRandomValues(iv);
+      const cipher = await crypto.subtle.encrypt(
+        { name: "AES-GCM", iv },
+        key,
+        enc.encode(plainText)
+      );
+      return {
+        ciphertext: bytesToB64(new Uint8Array(cipher)),
+        iv: bytesToB64(iv)
+      };
+    }
+
+    async function decryptWithPin(ciphertextB64, ivB64, pin, saltB64) {
+      const key = await deriveAesKey(pin, saltB64);
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: b64ToBytes(ivB64) },
+        key,
+        b64ToBytes(ciphertextB64)
+      );
+      return dec.decode(plainBuf);
+    }
+
+    // Obfuscate pending pool entries so raw pairs are never plaintext in Firestore
+    function obfuscatePoolValue(targetId, poolKeyB64, participantId) {
+      const keyBytes = b64ToBytes(poolKeyB64);
+      const payload = enc.encode(`${participantId}|${targetId}|${randomB64(4)}`);
+      const out = new Uint8Array(payload.length);
+      for (let i = 0; i < payload.length; i++) {
+        out[i] = payload[i] ^ keyBytes[i % keyBytes.length] ^ ((i * 31) & 0xff);
+      }
+      return bytesToB64(out);
+    }
+
+    function deobfuscatePoolValue(encodedB64, poolKeyB64) {
+      const keyBytes = b64ToBytes(poolKeyB64);
+      const bytes = b64ToBytes(encodedB64);
+      const out = new Uint8Array(bytes.length);
+      for (let i = 0; i < bytes.length; i++) {
+        out[i] = bytes[i] ^ keyBytes[i % keyBytes.length] ^ ((i * 31) & 0xff);
+      }
+      const parts = dec.decode(out).split("|");
+      return parts[1];
+    }
+
+    // Sattolo's algorithm: single random cycle of length 12 (guaranteed derangement)
+    function generateSattoloCycle(ids) {
+      const arr = [...ids];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const randBuf = new Uint32Array(1);
+        crypto.getRandomValues(randBuf);
+        const j = randBuf[0] % i;
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      const mapping = {};
+      for (let i = 0; i < arr.length; i++) {
+        mapping[arr[i]] = arr[(i + 1) % arr.length];
+      }
+      return mapping;
+    }
+
+    // =========================================================================
+    // 3. FIREBASE SETUP & STATE
+    // =========================================================================
+    const appId = typeof __app_id !== "undefined" ? __app_id : "secret-santa-2026";
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let gameDocRef = null;
+
+    let gameState = {
+      drawnCount: 0,
+      openedSlots: [],
+      users: {}
+    };
+
+    // In-memory session state only (never localStorage)
+    let selectedParticipant = null;
+    let pinMode = "verify"; // "create" | "confirm" | "verify"
+    let pinBuffer = "";
+    let firstCreatedPin = "";
+    let activePin = "";
+    let revealedTarget = null;
+    let isBusy = false;
+
+    // Randomized visual layout for the 12 envelopes per visit (-6° to +6°)
+    const envelopeVisualLayout = Array.from({ length: TOTAL_COUNT }, (_, idx) => ({
+      slot: idx,
+      order: Math.random(),
+      rot: (Math.random() * 12 - 6).toFixed(1),
+      dur: (4.8 + Math.random() * 2.4).toFixed(1),
+      delay: (Math.random() * 2.2).toFixed(1)
+    })).sort((a, b) => a.order - b.order);
+
+    // =========================================================================
+    // 4. DOM REFERENCES
+    // =========================================================================
+    const screens = {
+      loading: document.getElementById("screen-loading"),
+      select: document.getElementById("screen-select"),
+      pin: document.getElementById("screen-pin"),
+      draw: document.getElementById("screen-draw"),
+      result: document.getElementById("screen-result")
+    };
+
+    const statusBanner = document.getElementById("status-banner");
+    const progressText = document.getElementById("progress-text");
+    const miniProgressCount = document.getElementById("mini-progress-count");
+    const miniEnvelopesBar = document.getElementById("mini-envelopes-bar");
+    const participantsListEl = document.getElementById("participants-list");
+
+    const pinUserNameEl = document.getElementById("pin-user-name");
+    const pinTitleEl = document.getElementById("pin-title");
+    const pinSubtitleEl = document.getElementById("pin-subtitle");
+    const pinBoxesWrap = document.getElementById("pin-boxes-wrap");
+    const pinBoxes = Array.from(document.querySelectorAll("[data-pin-idx]"));
+    const pinErrorEl = document.getElementById("pin-error");
+
+    const drawUserGreeting = document.getElementById("draw-user-greeting");
+    const envelopesGrid = document.getElementById("envelopes-grid");
+
+    const resultSantaLabel = document.getElementById("result-santa-label");
+    const resultTargetName = document.getElementById("result-target-name");
+
+    const revealOverlay = document.getElementById("reveal-overlay");
+    const flipCard = document.getElementById("flip-card");
+    const revealTargetName = document.getElementById("reveal-target-name");
+    const btnRevealContinue = document.getElementById("btn-reveal-continue");
+
+    const wishlistModal = document.getElementById("wishlist-modal");
+    const wishlistOwnerName = document.getElementById("wishlist-owner-name");
+    const wishlistContent = document.getElementById("wishlist-content");
+
+    function showScreen(name) {
+      Object.entries(screens).forEach(([key, el]) => {
+        el.classList.toggle("hidden", key !== name);
+      });
+    }
+
+    function showBanner(msg) {
+      statusBanner.textContent = msg;
+      statusBanner.classList.remove("hidden");
+    }
+
+    function hideBanner() {
+      statusBanner.classList.add("hidden");
+    }
+
+    // =========================================================================
+    // 5. RENDERING UI
+    // =========================================================================
+    function renderProgress() {
+      const count = gameState.drawnCount || 0;
+      progressText.innerHTML = `Вже витягнули: <strong class="text-gold-300 font-medium">${count} з ${TOTAL_COUNT}</strong>`;
+      miniProgressCount.textContent = `${count} / ${TOTAL_COUNT}`;
+
+      // Clean mini envelopes bar (no names, numbers, or red circles)
+      miniEnvelopesBar.innerHTML = "";
+      for (let i = 0; i < TOTAL_COUNT; i++) {
+        const isOpened = i < count;
+        const item = document.createElement("div");
+        item.className = "flex items-center justify-center";
+        item.innerHTML = isOpened
+          ? `<svg viewBox="0 0 20 16" class="w-full h-4 opacity-50"><rect x="1" y="5" width="18" height="10" rx="1.5" fill="none" stroke="#9C7D42" stroke-width="1.1"/><path d="M1.5 5.5 L10 1 L18.5 5.5" fill="none" stroke="#9C7D42" stroke-width="1.1" stroke-linejoin="round"/></svg>`
+          : `<svg viewBox="0 0 20 16" class="w-full h-4"><rect x="1" y="3" width="18" height="12" rx="1.5" fill="#F7F1E5" stroke="#D9CCB8" stroke-width="1.1"/><path d="M1.5 3.5 L10 9.5 L18.5 3.5" fill="none" stroke="#D9CCB8" stroke-width="1.1" stroke-linejoin="round"/></svg>`;
+        miniEnvelopesBar.appendChild(item);
+      }
+    }
+
+    function renderParticipantsList() {
+      participantsListEl.innerHTML = "";
+      PARTICIPANTS.forEach((p) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "participant-btn w-full min-h-[48px] px-3.5 py-2.5 rounded-2xl text-left flex items-center justify-between gap-2 text-sm font-medium";
+        btn.innerHTML = `
+          <span>${p.name}</span>
+          <span class="text-ink-500/60 text-xs">→</span>
+        `;
+        btn.addEventListener("click", () => onSelectParticipant(p));
+        participantsListEl.appendChild(btn);
+      });
+    }
+
+    function renderPinBoxes() {
+      pinBoxes.forEach((box, idx) => {
+        const char = pinBuffer[idx];
+        box.textContent = char ? "•" : "";
+        box.classList.toggle("filled", Boolean(char));
+        box.classList.toggle("active", idx === pinBuffer.length);
+      });
+    }
+
+    function triggerPinShake(msg) {
+      pinErrorEl.textContent = msg;
+      pinBoxesWrap.classList.remove("animate-shake");
+      void pinBoxesWrap.offsetWidth;
+      pinBoxesWrap.classList.add("animate-shake");
+    }
+
+    function renderEnvelopes() {
+      envelopesGrid.innerHTML = "";
+      const openedSet = new Set(gameState.openedSlots || []);
+
+      envelopeVisualLayout.forEach((item) => {
+        const isOpened = openedSet.has(item.slot);
+        const wrapper = document.createElement("div");
+        wrapper.className = "flex items-center justify-center p-1";
+
+        if (isOpened) {
+          // Opened envelope: back view with empty unfolded flap, muted, no text/numbers/circles
+          const el = document.createElement("div");
+          el.className = "envelope-opened relative w-full aspect-[4/3] rounded-xl overflow-hidden";
+          el.style.transform = `rotate(${item.rot}deg)`;
+          el.setAttribute("aria-hidden", "true");
+          el.innerHTML = `
+            <svg viewBox="0 0 120 90" class="w-full h-full" preserveAspectRatio="none">
+              <path d="M0 32 L60 4 L120 32" fill="rgba(247, 241, 229, 0.08)" stroke="#D9CCB8" stroke-width="1.2" opacity="0.65"/>
+              <path d="M0 32 L120 32" stroke="#D9CCB8" stroke-width="1" opacity="0.45"/>
+              <path d="M0 90 L46 48 M120 90 L74 48" stroke="#D9CCB8" stroke-width="1" opacity="0.35"/>
+            </svg>
+          `;
+          wrapper.appendChild(el);
+        } else {
+          // Closed envelope: pure cream paper (#F7F1E5) with thin fold lines (#D9CCB8), no text/circles/stars
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "envelope-closed envelope-float relative w-full aspect-[4/3] rounded-xl overflow-hidden";
+          btn.style.setProperty("--rot", `${item.rot}deg`);
+          btn.style.setProperty("--dur", `${item.dur}s`);
+          btn.style.setProperty("--delay", `${item.delay}s`);
+          btn.setAttribute("aria-label", "Відкрити таємний конверт");
+          btn.innerHTML = `
+            <svg viewBox="0 0 120 90" class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none">
+              <path d="M0 0 L60 50 L120 0" fill="rgba(217, 204, 184, 0.24)" stroke="#D9CCB8" stroke-width="1.35" stroke-linejoin="round"/>
+              <path d="M0 90 L46 44 M120 90 L74 44" stroke="#D9CCB8" stroke-width="1.05" opacity="0.65"/>
+            </svg>
+          `;
+          btn.addEventListener("click", () => onTapEnvelope(item.slot));
+          wrapper.appendChild(btn);
+        }
+
+        envelopesGrid.appendChild(wrapper);
+      });
+    }
+
+    function renderResultScreen(targetParticipant) {
+      revealedTarget = targetParticipant;
+      resultSantaLabel.textContent = `Санта: ${selectedParticipant.name}`;
+      resultTargetName.textContent = targetParticipant.name;
+      showScreen("result");
+    }
+
+    function openWishlistModal() {
+      if (!revealedTarget) return;
+      wishlistOwnerName.textContent = revealedTarget.name;
+      wishlistContent.innerHTML = "";
+
+      revealedTarget.wishlist.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = item.muted
+          ? "p-3.5 rounded-2xl bg-burgundy-800/[0.04] border border-burgundy-800/15 text-xs text-ink-500 italic"
+          : "p-3.5 rounded-2xl bg-[#FFFDF8] border border-gold-500/45 text-sm text-ink-900 shadow-sm";
+
+        const p = document.createElement("p");
+        p.textContent = item.text;
+        card.appendChild(p);
+
+        if (item.link) {
+          const a = document.createElement("a");
+          a.href = item.link.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.className = "mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-pine-800 hover:bg-pine-700 text-cream-50 text-xs font-semibold transition-colors shadow-sm";
+          a.textContent = item.link.label;
+          card.appendChild(a);
+        }
+
+        wishlistContent.appendChild(card);
+      });
+
+      wishlistModal.classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // 6. USER FLOWS (Select -> PIN -> Draw / Result)
+    // =========================================================================
+    function onSelectParticipant(participant) {
+      selectedParticipant = participant;
+      pinBuffer = "";
+      firstCreatedPin = "";
+      activePin = "";
+      pinErrorEl.textContent = "";
+
+      const userRecord = gameState.users?.[participant.id];
+      pinUserNameEl.textContent = participant.name;
+
+      if (userRecord && userRecord.pinHash) {
+        pinMode = "verify";
+        pinTitleEl.textContent = "Введи свій PIN";
+        pinSubtitleEl.textContent = "4 цифри, які ти придумав(ла) під час першого входу.";
+      } else {
+        pinMode = "create";
+        pinTitleEl.textContent = "Придумай PIN";
+        pinSubtitleEl.textContent = "4 цифри, щоб ніхто інший не підгледів твій результат. Обов'язково запам'ятай його!";
+      }
+
+      renderPinBoxes();
+      showScreen("pin");
+    }
+
+    async function handlePinComplete() {
+      if (isBusy || !selectedParticipant || !currentUser) return;
+      isBusy = true;
+      pinErrorEl.textContent = "";
+
+      try {
+        if (pinMode === "create") {
+          firstCreatedPin = pinBuffer;
+          pinBuffer = "";
+          pinMode = "confirm";
+          pinTitleEl.textContent = "Повтори PIN";
+          pinSubtitleEl.textContent = "Введи ті самі 4 цифри ще раз для підтвердження.";
+          renderPinBoxes();
+          isBusy = false;
+          return;
+        }
+
+        if (pinMode === "confirm") {
+          if (pinBuffer !== firstCreatedPin) {
+            pinBuffer = "";
+            firstCreatedPin = "";
+            pinMode = "create";
+            pinTitleEl.textContent = "Придумай PIN";
+            pinSubtitleEl.textContent = "4 цифри, щоб ніхто інший не підгледів твій результат.";
+            renderPinBoxes();
+            triggerPinShake("PIN-коди не збіглися. Спробуй ще раз.");
+            isBusy = false;
+            return;
+          }
+
+          const pinSalt = randomB64(16);
+          const pinHash = await hashPin(pinBuffer, pinSalt);
+
+          await runTransaction(db, async (tx) => {
+            const snap = await tx.get(gameDocRef);
+            if (!snap.exists()) throw new Error("NO_GAME");
+            const data = snap.data();
+            const existing = data.users?.[selectedParticipant.id];
+            if (existing && existing.pinHash) {
+              throw new Error("ALREADY_REGISTERED");
+            }
+            tx.update(gameDocRef, {
+              [`users.${selectedParticipant.id}`]: {
+                pinHash,
+                pinSalt,
+                createdAt: Date.now()
+              }
+            });
+          });
+
+          activePin = pinBuffer;
+          pinBuffer = "";
+          openDrawScreen();
+          isBusy = false;
+          return;
+        }
+
+        if (pinMode === "verify") {
+          const userRecord = gameState.users?.[selectedParticipant.id];
+          if (!userRecord || !userRecord.pinHash) {
+            pinMode = "create";
+            pinBuffer = "";
+            renderPinBoxes();
+            isBusy = false;
+            return;
+          }
+
+          const candidateHash = await hashPin(pinBuffer, userRecord.pinSalt);
+          if (candidateHash !== userRecord.pinHash) {
+            pinBuffer = "";
+            renderPinBoxes();
+            triggerPinShake("Не той PIN 🤫 Спробуй ще раз");
+            isBusy = false;
+            return;
+          }
+
+          activePin = pinBuffer;
+          pinBuffer = "";
+
+          if (userRecord.encryptedTarget && userRecord.encIv && userRecord.encSalt) {
+            const targetId = await decryptWithPin(
+              userRecord.encryptedTarget,
+              userRecord.encIv,
+              activePin,
+              userRecord.encSalt
+            );
+            const targetObj = PARTICIPANTS.find((p) => p.id === targetId);
+            if (targetObj) {
+              renderResultScreen(targetObj);
+            } else {
+              showBanner("Не вдалося розшифрувати результат.");
+            }
+          } else {
+            openDrawScreen();
+          }
+        }
+      } catch (err) {
+        if (err && err.message === "ALREADY_REGISTERED") {
+          pinMode = "verify";
+          pinBuffer = "";
+          pinTitleEl.textContent = "Введи свій PIN";
+          pinSubtitleEl.textContent = "Для цього імені вже створено PIN.";
+          renderPinBoxes();
+          triggerPinShake("PIN вже існує — введи його.");
+        } else {
+          pinBuffer = "";
+          renderPinBoxes();
+          triggerPinShake("Помилка з'єднання. Спробуй ще раз.");
+        }
+      } finally {
+        isBusy = false;
+      }
+    }
+
+    function openDrawScreen() {
+      drawUserGreeting.textContent = `Привіт, ${selectedParticipant.name}`;
+      renderEnvelopes();
+      showScreen("draw");
+    }
+
+    async function onTapEnvelope(slotIndex) {
+      if (isBusy || !selectedParticipant || !activePin || !currentUser) return;
+      isBusy = true;
+      hideBanner();
+
+      try {
+        const encSalt = randomB64(16);
+        let assignedTargetId = null;
+
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(gameDocRef);
+          if (!snap.exists()) throw new Error("NO_GAME");
+          const data = snap.data();
+
+          const userRecord = data.users?.[selectedParticipant.id];
+          if (!userRecord || !userRecord.pinHash) throw new Error("NO_PIN");
+          if (userRecord.encryptedTarget) throw new Error("ALREADY_DRAWN");
+
+          const openedSlots = Array.isArray(data.openedSlots) ? [...data.openedSlots] : [];
+          if (openedSlots.includes(slotIndex)) {
+            throw new Error("SLOT_TAKEN");
+          }
+
+          const pool = { ...(data.unclaimedPool || {}) };
+          const encodedTarget = pool[selectedParticipant.id];
+          if (!encodedTarget) throw new Error("NO_POOL_ENTRY");
+
+          assignedTargetId = deobfuscatePoolValue(encodedTarget, data.poolKey);
+
+          const encrypted = await encryptWithPin(assignedTargetId, activePin, encSalt);
+
+          delete pool[selectedParticipant.id];
+          openedSlots.push(slotIndex);
+
+          tx.update(gameDocRef, {
+            openedSlots,
+            drawnCount: openedSlots.length,
+            unclaimedPool: pool,
+            [`users.${selectedParticipant.id}.encryptedTarget`]: encrypted.ciphertext,
+            [`users.${selectedParticipant.id}.encIv`]: encrypted.iv,
+            [`users.${selectedParticipant.id}.encSalt`]: encSalt,
+            [`users.${selectedParticipant.id}.drawnAt`]: Date.now()
+          });
+        });
+
+        const targetObj = PARTICIPANTS.find((p) => p.id === assignedTargetId);
+        if (targetObj) {
+          playRevealAnimation(targetObj);
+        }
+      } catch (err) {
+        if (err && err.message === "SLOT_TAKEN") {
+          showBanner("Цей конверт щойно відкрив хтось інший — обирай інший!");
+          renderEnvelopes();
+        } else if (err && err.message === "ALREADY_DRAWN") {
+          showBanner("Ти вже витягнув(ла) свій конверт раніше.");
+          logoutToHome();
+        } else {
+          showBanner("Не вдалося відкрити конверт. Перевір інтернет і спробуй ще раз.");
+        }
+      } finally {
+        isBusy = false;
+      }
+    }
+
+    function playRevealAnimation(targetObj) {
+      revealedTarget = targetObj;
+      revealTargetName.textContent = targetObj.name;
+      flipCard.classList.remove("is-flipped");
+      btnRevealContinue.classList.add("hidden");
+      revealOverlay.classList.remove("hidden");
+
+      setTimeout(() => {
+        flipCard.classList.add("is-flipped");
+        launchConfetti();
+      }, 340);
+
+      setTimeout(() => {
+        btnRevealContinue.classList.remove("hidden");
+      }, 1150);
+    }
+
+    function logoutToHome() {
+      selectedParticipant = null;
+      pinBuffer = "";
+      firstCreatedPin = "";
+      activePin = "";
+      revealedTarget = null;
+      wishlistModal.classList.add("hidden");
+      revealOverlay.classList.add("hidden");
+      hideBanner();
+      showScreen("select");
+    }
+
+    // =========================================================================
+    // 7. INPUT HANDLERS (Numpad + Physical Keyboard)
+    // =========================================================================
+    document.querySelectorAll("[data-key]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (isBusy) return;
+        const key = btn.getAttribute("data-key");
+        pinErrorEl.textContent = "";
+
+        if (key === "clear") {
+          pinBuffer = "";
+          renderPinBoxes();
+          return;
+        }
+        if (key === "back") {
+          pinBuffer = pinBuffer.slice(0, -1);
+          renderPinBoxes();
+          return;
+        }
+        if (pinBuffer.length < 4) {
+          pinBuffer += key;
+          renderPinBoxes();
+          if (pinBuffer.length === 4) {
+            setTimeout(handlePinComplete, 120);
+          }
+        }
+      });
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (screens.pin.classList.contains("hidden") || isBusy) return;
+      if (e.key >= "0" && e.key <= "9" && pinBuffer.length < 4) {
+        pinErrorEl.textContent = "";
+        pinBuffer += e.key;
+        renderPinBoxes();
+        if (pinBuffer.length === 4) {
+          setTimeout(handlePinComplete, 120);
+        }
+      } else if (e.key === "Backspace") {
+        pinBuffer = pinBuffer.slice(0, -1);
+        renderPinBoxes();
+      }
+    });
+
+    document.getElementById("btn-pin-back").addEventListener("click", logoutToHome);
+    document.getElementById("btn-draw-logout").addEventListener("click", logoutToHome);
+    document.getElementById("btn-hide-exit").addEventListener("click", logoutToHome);
+    document.getElementById("btn-open-wishlist").addEventListener("click", openWishlistModal);
+    document.getElementById("btn-close-wishlist").addEventListener("click", () => wishlistModal.classList.add("hidden"));
+    document.getElementById("btn-close-wishlist-bottom").addEventListener("click", () => wishlistModal.classList.add("hidden"));
+
+    btnRevealContinue.addEventListener("click", () => {
+      revealOverlay.classList.add("hidden");
+      if (revealedTarget) {
+        renderResultScreen(revealedTarget);
+      }
+    });
+
+    wishlistModal.addEventListener("click", (e) => {
+      if (e.target === wishlistModal) wishlistModal.classList.add("hidden");
+    });
+
+    // =========================================================================
+    // 8. INITIALIZE FIREBASE & ENSURE GAME DOCUMENT (Sattolo Cycle)
+    // =========================================================================
+    async function initApp() {
+      renderParticipantsList();
+
+      try {
+        if (FIREBASE_CONFIG.apiKey === "ВСТАВ") {
+          throw new Error("MISSING_CONFIG");
+        }
+        const app = initializeApp(FIREBASE_CONFIG);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) throw new Error("AUTH_FAILED");
+
+        gameDocRef = doc(db, "artifacts", appId, "public", "data", "secret_santa_2026_fresh_session_v10", "game_state");
+
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(gameDocRef);
+          if (!snap.exists()) {
+            const ids = PARTICIPANTS.map((p) => p.id);
+            const cycle = generateSattoloCycle(ids);
+            const poolKey = randomB64(24);
+            const unclaimedPool = {};
+            for (const [giverId, receiverId] of Object.entries(cycle)) {
+              unclaimedPool[giverId] = obfuscatePoolValue(receiverId, poolKey, giverId);
+            }
+            tx.set(gameDocRef, {
+              createdAt: Date.now(),
+              drawnCount: 0,
+              openedSlots: [],
+              poolKey,
+              unclaimedPool,
+              users: {}
+            });
+          }
+        });
+
+        onSnapshot(
+          gameDocRef,
+          (snap) => {
+            if (snap.exists()) {
+              const data = snap.data();
+              gameState = {
+                drawnCount: data.drawnCount || 0,
+                openedSlots: Array.isArray(data.openedSlots) ? data.openedSlots : [],
+                users: data.users || {}
+              };
+              renderProgress();
+              if (!screens.draw.classList.contains("hidden")) {
+                renderEnvelopes();
+              }
+            }
+            if (!screens.loading.classList.contains("hidden")) {
+              showScreen("select");
+            }
+          },
+          () => {
+            showBanner("Помилка синхронізації в реальному часі. Онови сторінку.");
+          }
+        );
+      } catch (err) {
+        showScreen("select");
+        showBanner("Не вдалося підключитись до спільної бази. Спробуй оновити сторінку.");
+      }
+    }
+
+    // =========================================================================
+    // 9. WARM GOLDEN SNOW & BURGUNDY/GOLD CONFETTI
+    // =========================================================================
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function initSnow() {
+      if (prefersReducedMotion) return;
+      const canvas = document.getElementById("snow-canvas");
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0;
+      const flakes = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      const count = Math.min(34, Math.floor(window.innerWidth / 16));
+      for (let i = 0; i < count; i++) {
+        flakes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.5 + 0.5,
+          vy: Math.random() * 0.42 + 0.16,
+          vx: (Math.random() - 0.5) * 0.22,
+          alpha: Math.random() * 0.36 + 0.12
+        });
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const f of flakes) {
+          f.y += f.vy;
+          f.x += f.vx;
+          if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+          if (f.x > w + 4) f.x = -4;
+          if (f.x < -4) f.x = w + 4;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(247, 234, 206, ${f.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    }
+
+    function launchConfetti() {
+      if (prefersReducedMotion) return;
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      const w = (canvas.width = window.innerWidth);
+      const h = (canvas.height = window.innerHeight);
+
+      const colors = ["#DFBF7A", "#C9A258", "#FBF6EC", "#881322", "#193827"];
+      const particles = Array.from({ length: 62 }, () => {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5.8 + 2.2;
+        return {
+          x: w / 2,
+          y: h / 2 - 20,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.6,
+          size: Math.random() * 5 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.22,
+          life: 1
+        };
+      });
+
+      function frame() {
+        ctx.clearRect(0, 0, w, h);
+        let alive = false;
+        for (const p of particles) {
+          if (p.life <= 0) continue;
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.14;
+          p.vx *= 0.985;
+          p.rot += p.vrot;
+          p.life -= 0.015;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.55);
+          ctx.restore();
+        }
+        if (alive) {
+          requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, w, h);
+        }
+      }
+      frame();
+    }
+
+    window.addEventListener("load", () => {
+      initSnow();
+      initApp();
+    });
+  </script>
+</body>
+</html>
